@@ -4,17 +4,14 @@ This lab uses Terraform to create, update and destroy a Compute Engine VM and a 
 
 ## What I changed
 
-| Original lab | My version |
-|---|---|
-| All values hardcoded in `main.tf` | Inputs declared in `variables.tf`, values set in `terraform.tfvars` |
-| No outputs | `outputs.tf` prints the VM name, zone, internal IP and bucket URL |
-| `f1-micro` machine type (legacy) | `e2-micro` (current free-tier type) |
-| `debian-11` image | `debian-12` |
-| Changing the machine type fails on a running VM | Added `allow_stopping_for_update = true` |
-| Example bucket name | A globally unique bucket name |
+- Moved the hardcoded values into `variables.tf`, with my values set in `terraform.tfvars`.
+- Added `outputs.tf`, which prints the VM name, zone, internal IP and bucket URL after `terraform apply`.
+- Changed the machine type from `f1-micro` (legacy) to `e2-micro` (current free-tier type).
+- Updated the boot image from `debian-11` to `debian-12`.
+- Added `allow_stopping_for_update = true` so the machine type can be changed on a running VM.
+- Used a globally unique bucket name.
 
-Moving the values into variables didn't change the real infrastructure: after the refactor, `terraform plan` reported **"No changes. Your infrastructure matches the configuration."**
-
+Moving the values into variables didn't change the real infrastructure: after the refactor, `terraform plan` reported "No changes. Your infrastructure matches the configuration."
 ## Files
 
 | File | Purpose |
